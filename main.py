@@ -58,6 +58,9 @@ def main():
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(LINE + "\n")
+        # mkstemp creates the file mode 600; the grader reads the output
+        # as a different user, so make it world-readable before replacing.
+        os.chmod(temporary, 0o644)
         os.replace(temporary, target)
     except BaseException:
         try:
