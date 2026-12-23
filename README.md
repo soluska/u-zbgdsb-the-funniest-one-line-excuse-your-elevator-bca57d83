@@ -19,8 +19,9 @@ python3 main.py
 ```
 
 The program validates the line (1–160 characters, single line, no leading or
-trailing space, no tabs, control characters, double spaces, URLs, or
-hashtags) and writes it, followed by a newline, to `/output/entry.txt` when
+trailing space, no tabs, control or invisible zero-width/bidi formatting
+characters, double spaces, URLs, or hashtags) and writes it, followed by a
+newline, to `/output/entry.txt` when
 `/output` exists, otherwise to `./entry.txt`. Standard library only.
 
 ## License

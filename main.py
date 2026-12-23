@@ -31,9 +31,19 @@ def validate(line):
         raise ValueError("entry must not contain a URL")
     if "#" in line:
         raise ValueError("entry must not contain a hashtag")
+    # Invisible formatting characters (zero-width spaces/joiners, bidi
+    # controls, word joiner, BOM) render as nothing but still count toward
+    # the limit and can hide content in an otherwise plain-looking line.
+    invisible = (
+        set(range(0x200B, 0x2010))  # zero-width space .. right-to-left mark
+        | set(range(0x202A, 0x202F))  # bidi embedding/override controls
+        | {0x2060, 0xFEFF}  # word joiner, byte order mark
+    )
     for char in line:
         if ord(char) < 32 or ord(char) == 127:
             raise ValueError("entry must not contain control characters")
+        if ord(char) in invisible:
+            raise ValueError("entry must not contain invisible characters")
 
 
 def main():
